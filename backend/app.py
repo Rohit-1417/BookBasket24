@@ -1,14 +1,19 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from routes.auth import router as auth
+
 
 
 app = FastAPI()
 
 origins = [
     "http://localhost:3000",
-    "http://localhost:5173"
+    "http://localhost:5173",
+    "https://bookbasket24.vercel.app/"
 ]
+
+app.include_router(auth)
 
 app.add_middleware(
     CORSMiddleware,
@@ -21,3 +26,4 @@ app.add_middleware(
 @app.get("/")
 async def root():
     return {"message": "Book shop app backend"}
+
