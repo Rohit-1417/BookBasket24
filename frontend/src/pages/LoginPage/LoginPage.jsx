@@ -97,7 +97,7 @@ function LoginPage() {
           </div>
           <button
             type="button"
-            onClick={() => onNavigate('forgot-password')}
+            onClick={() => navigate('/forgot-password')}
             className="cursor-pointer text-sm text-[#a0391d] hover:underline"
           >
             Forgot password?
@@ -144,7 +144,7 @@ function LoginPage() {
         {/* Create account */}
         <button
           type="button"
-          onClick={() => onNavigate('signup')}
+          onClick={() => navigate('/register')}
           className="w-full cursor-pointer rounded-lg border border-[#a0391d] py-2.5 font-semibold text-[#a0391d] transition-colors hover:bg-[#a0391d]/10"
         >
           Create account
