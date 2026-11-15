@@ -1,5 +1,6 @@
 import React from 'react'
 import './Navbar.css'
+import logo from '../../assets/BookBasket24.png'
 
 const links = [
   { label: 'Home', page: 'home' },
@@ -19,15 +20,7 @@ function Navbar({ onNavigate = () => {} }) {
           className="flex items-center gap-2 cursor-pointer"
           aria-label="BookBasket home"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#a0391d] text-white shadow-sm">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2" />
-              <path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H19" />
-            </svg>
-          </span>
-          <span className="text-2xl font-bold text-slate-900" style={{ fontFamily: 'Momo Trust Display' }}>
-            BookBasket
-          24</span>
+          <img src={logo} alt="BookBasket" className="h-20 w-auto object-contain" />
         </button>
 
         {/* Links */}
