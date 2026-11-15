@@ -1,6 +1,7 @@
 import React from 'react'
 import './Navbar.css'
 import logo from '../../assets/logo.png'
+import {Link} from "react-router-dom"
 
 const links = [
   { label: 'Home', page: 'home' },
@@ -73,13 +74,13 @@ function Navbar({ onNavigate = () => {} }) {
               <path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6" />
             </svg>
           </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('login')}
+          
+          <Link
+            to="/login"
             className="cursor-pointer rounded-full bg-[#a0391d] px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#862f17]"
           >
             Login
-          </button>
+          </Link>
         </div>
       </div>
     </header>
