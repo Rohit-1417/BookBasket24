@@ -4,3 +4,8 @@ class RegistrationModel(BaseModel):
     email: EmailStr
     phonenumber: int
     password: str 
+    
+class LoginModel(BaseModel):
+    email: EmailStr
+    password: str
+

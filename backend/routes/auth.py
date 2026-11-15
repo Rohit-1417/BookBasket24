@@ -1,5 +1,5 @@
 from fastapi import HTTPException, APIRouter,Body
-from models.auth_model import RegistrationModel
+from models.auth_model import RegistrationModel, LoginModel
 from database.database import user_collection
 
 router = APIRouter(
@@ -8,9 +8,30 @@ router = APIRouter(
 )
 
 @router.post("/login")
-async def user_login():
+async def user_login(user:LoginModel = Body(...)):
+    """user login route"""
+    email = user.email
+    password = user.password
+    # check user in database
+    user_ = await user_collection.find_one({"email":email})
+
+    if not user_:
+        raise HTTPException(
+            status_code=404,
+            detail="email not found"
+        )
+
+    # check password
+    if user.password != password:
+        raise HTTPException(
+            status_code=401,
+            detail="Incorrect Password"
+        )
+    
     return {
-        "user":"login"
+        "username": user_.get("username"),
+        "userphone":user_.get("phonenumber"),
+        "useremail":user_.get("email")
     }
 
 
@@ -21,7 +42,7 @@ async def user_register(user: RegistrationModel = Body(...)):
     # check existing user
     existing_user = await user_collection.find_one({"email": user.email})
     if existing_user:
-        return HTTPException(
+        raise HTTPException(
             status_code=404,
             detail="email already register"
         )
@@ -34,7 +55,10 @@ async def user_register(user: RegistrationModel = Body(...)):
         }
 
     except Exception as e:
-        pass
+        raise HTTPException(
+            status_code=400,
+            detail=f"error: {e}"
+        )
 
 
     
