@@ -22,7 +22,7 @@ async def user_login(user:LoginModel = Body(...)):
         )
 
     # check password
-    if user.password != password:
+    if user_.get("password") != password:
         raise HTTPException(
             status_code=401,
             detail="Incorrect Password"
