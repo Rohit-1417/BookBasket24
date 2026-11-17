@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import '../LoginPage/LoginPage.css'
+import { registerUser } from "../../services/authService"
 
 function RegistrationPage() {
   const [username, setUsername] = useState('')
@@ -9,21 +10,52 @@ function RegistrationPage() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
 
-    // Check both passwords are the same
     if (password !== confirmPassword) {
       setError('Passwords do not match')
       return
     }
 
-    // Backend register endpoint: POST /api/v1/auth/register (not wired up yet)
-    console.log('Register with', username, email)
+    if (password.length < 8) {
+      setError('Password must contain at least 8 characters')
+      return
+    }
+
+    try {
+      setLoading(true)
+
+      const response = await registerUser({
+        username: username.trim(),
+        email: email.trim(),
+        password: password
+      })
+
+      // alert(response.message)
+
+      // Redirect to login
+      navigate('/login')
+
+    } catch (error) {
+      const message =
+        error.response?.data?.detail ||
+        'Registration failed. Please try again.'
+
+      setError(
+        typeof message === 'string'
+          ? message
+          : 'Please check your registration details.'
+      )
+
+    } finally {
+      setLoading(false)
+    }
   }
 
   const inputStyle =
@@ -124,9 +156,10 @@ function RegistrationPage() {
         {/* Register */}
         <button
           type="submit"
-          className="w-full cursor-pointer rounded-lg bg-[#a0391d] py-2.5 font-semibold text-white shadow-sm transition-colors hover:bg-[#862f17]"
+          disabled={loading}
+          className="w-full cursor-pointer rounded-lg bg-[#a0391d] py-2.5 font-semibold text-white shadow-sm transition-colors hover:bg-[#862f17] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Create account
+          {loading ? 'Creating account...' : 'Create account'}
         </button>
 
         {/* Or divider */}

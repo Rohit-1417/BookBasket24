@@ -26,6 +26,7 @@ function LoginPage() {
 
       // Save user details (if returned by backend)
       localStorage.setItem("user", JSON.stringify(data));
+      window.dispatchEvent(new Event("authChanged"));
 
       // redirect to home page
       navigate("/");
