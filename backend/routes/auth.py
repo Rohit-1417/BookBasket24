@@ -31,7 +31,8 @@ async def user_login(user:LoginModel = Body(...)):
     return {
         "username": user_.get("username"),
         "userphone":user_.get("phonenumber"),
-        "useremail":user_.get("email")
+        "useremail":user_.get("email"),
+        "role": user_.get("role", "user")
     }
 
 
