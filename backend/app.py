@@ -9,9 +9,8 @@ from database.database import check_database_connection
 app = FastAPI(title="bookbasket24 API")
 
 origins = [
-    "http://localhost:3000",
+     "https://bookbasket24.vercel.app",
     "http://localhost:5173",
-    "https://bookbasket24.vercel.app/"
 ]
 
 app.include_router(auth)
@@ -20,7 +19,7 @@ app.include_router(admin)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"]
 )
