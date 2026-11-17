@@ -2,10 +2,11 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from routes.auth import router as auth
+from routes.admin import router as admin
 
+from database.database import check_database_connection
 
-
-app = FastAPI()
+app = FastAPI(title="bookbasket24 API")
 
 origins = [
     "http://localhost:3000",
@@ -14,6 +15,7 @@ origins = [
 ]
 
 app.include_router(auth)
+app.include_router(admin)
 
 app.add_middleware(
     CORSMiddleware,
@@ -22,6 +24,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"]
 )
+
+@app.on_event("startup")
+def startup():
+    check_database_connection()
 
 @app.get("/")
 async def root():
