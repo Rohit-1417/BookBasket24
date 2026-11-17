@@ -61,13 +61,13 @@ async def create_book(
         # save book information into database
         book_data = {
             "title":title,
-            "auther":author,
+            "author":author,
             "description":description,
             "price":price,
             "category":category,
             "stock":stock,
-            "langiage": language,
-            "cover_iamge":image_url,
+            "language": language,
+            "cover_image":image_url,
             "cloudinary_public_id": upload_result["public_id"],
             "is_active":True,
             "created_at": datetime.now(timezone.utc),
