@@ -4,6 +4,8 @@ import HomePage from './pages/HomePage/HomePage'
 import LoginPage from './pages/LoginPage/LoginPage'
 import RegistrationPage from './pages/RegistrationPage/RegistrationPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage/ForgotPasswordPage'
+import AddBook from './pages/AddBook/AddBook'
+import Navbar from './components/Navbar/Navbar'
 
 function App() {
   return (
@@ -13,6 +15,13 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegistrationPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path='/admin/add-book' element={
+          <>
+          <Navbar/>
+          <AddBook/>
+          </>
+          
+        }/>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

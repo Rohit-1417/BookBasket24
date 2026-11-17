@@ -1,7 +1,7 @@
 import React from 'react'
 import './Navbar.css'
 import logo from '../../assets/logo.png'
-import {Link} from "react-router-dom"
+import { Link } from "react-router-dom"
 
 const links = [
   { label: 'Home', page: 'home' },
@@ -9,19 +9,15 @@ const links = [
   { label: 'Categories', page: 'categories' }
 ]
 
-function Navbar({ onNavigate = () => {} }) {
+function Navbar({ onNavigate = () => { } }) {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-[#f7f7ff]/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3">
         {/* Logo */}
-        <button
-          type="button"
-          onClick={() => onNavigate('home')}
-          className="flex items-center gap-2 cursor-pointer"
-          aria-label="BookBasket home"
-        >
+        <Link to="/">
+
           <img src={logo} alt="BookBasket" className="h-20 w-auto object-contain" />
-        </button>
+        </Link>
 
         {/* Links */}
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -74,7 +70,7 @@ function Navbar({ onNavigate = () => {} }) {
               <path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6" />
             </svg>
           </button>
-          
+
           <Link
             to="/login"
             className="cursor-pointer rounded-full bg-[#a0391d] px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#862f17]"
