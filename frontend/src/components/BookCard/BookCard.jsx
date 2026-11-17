@@ -9,7 +9,7 @@ function BookCard({ book, onAddToCart, added }) {
       <div className="relative aspect-[3/4] overflow-hidden bg-slate-100">
         {book.cover_iamge ? (
           <img
-            src={book.cover_iamge}
+            src={book.cover_image}
             alt={book.title}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
