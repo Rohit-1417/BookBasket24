@@ -7,7 +7,7 @@ function BookCard({ book, onAddToCart, added }) {
     <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
       {/* Cover */}
       <div className="relative aspect-[3/4] overflow-hidden bg-slate-100">
-        {book.cover_iamge ? (
+        {book.cover_image ? (
           <img
             src={book.cover_image}
             alt={book.title}
