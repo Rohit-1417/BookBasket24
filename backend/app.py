@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from routes.auth import router as auth
 from routes.admin import router as admin
+from routes.google_auth import router as google_auth
 
 from database.database import check_database_connection
 
@@ -15,6 +16,7 @@ origins = [
 
 app.include_router(auth)
 app.include_router(admin)
+app.include_router(google_auth)
 
 app.add_middleware(
     CORSMiddleware,
