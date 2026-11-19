@@ -8,7 +8,6 @@ const userLinks = [
   { label: 'Home', path: '/' },
   { label: 'Books', path: '/books' },
   { label: 'Categories', path: '/categories' },
-  { label: 'Deals', path: '/deals' },
 ]
 
 // Menu for admin users
