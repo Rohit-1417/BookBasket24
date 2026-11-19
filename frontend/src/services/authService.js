@@ -15,3 +15,12 @@ export const registerUser = async (userData) => {
     );
     return response.data;
 };
+
+// Google authentication
+export const googleLogin = async (credential) => {
+  const response = await API.post('/auth/google', {
+    credential: credential
+  })
+
+  return response.data
+}
