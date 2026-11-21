@@ -15,6 +15,7 @@ router = APIRouter(tags=["Admin"], prefix="/api/v1/admin")
 async def create_book(
     title:str=Form(...),
     author:str=Form(...),
+    publisher:str=Form(...),
     description:str=Form(...),
     price:float=Form(...),
     category:str=Form(...),
@@ -62,6 +63,7 @@ async def create_book(
         book_data = {
             "title":title,
             "author":author,
+            "publisher":publisher,
             "description":description,
             "price":price,
             "category":category,
