@@ -6,6 +6,15 @@ import axios from 'axios'
 import { registerUser } from "../../services/authService"
 import { googleLogin } from '../../services/authService'
 
+// Password rules shown under the password field
+const passwordRules = [
+  { label: 'At least 8 characters', test: (p) => p.length >= 8 },
+  { label: 'One uppercase letter (A-Z)', test: (p) => /[A-Z]/.test(p) },
+  { label: 'One lowercase letter (a-z)', test: (p) => /[a-z]/.test(p) },
+  { label: 'One number (0-9)', test: (p) => /[0-9]/.test(p) },
+  { label: 'One special character (!@#$...)', test: (p) => /[^A-Za-z0-9]/.test(p) },
+]
+
 function RegistrationPage() {
   const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
@@ -21,13 +30,15 @@ function RegistrationPage() {
     e.preventDefault()
     setError('')
 
-    if (password !== confirmPassword) {
-      setError('Passwords do not match')
+    // Stop if any password rule is not met
+    const failedRule = passwordRules.find((rule) => !rule.test(password))
+    if (failedRule) {
+      setError(`Password needs: ${failedRule.label.toLowerCase()}`)
       return
     }
 
-    if (password.length < 8) {
-      setError('Password must contain at least 8 characters')
+    if (password !== confirmPassword) {
+      setError('Passwords do not match')
       return
     }
 
@@ -176,6 +187,22 @@ function RegistrationPage() {
               {showPassword ? 'Hide' : 'Show'}
             </button>
           </div>
+
+          {/* Password rules checklist */}
+          <ul className="mt-2 space-y-1 text-xs">
+            {passwordRules.map((rule) => {
+              const passed = rule.test(password)
+              return (
+                <li
+                  key={rule.label}
+                  className={`flex items-center gap-2 ${passed ? 'text-green-600' : 'text-slate-500'}`}
+                >
+                  <span aria-hidden="true">{passed ? '✓' : '•'}</span>
+                  {rule.label}
+                </li>
+              )
+            })}
+          </ul>
         </div>
 
         {/* Confirm password */}

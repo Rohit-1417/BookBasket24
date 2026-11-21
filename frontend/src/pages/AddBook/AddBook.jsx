@@ -8,7 +8,8 @@ const emptyForm = {
   author: "",
   publisher:"",
   description: "",
-  price: "",
+  mrp: "",
+  discount_price: "",
   category: "",
   stock: 0,
   language: "",
@@ -17,6 +18,14 @@ const emptyForm = {
 
 function AddBook() {
   const [form, setForm] = useState(emptyForm);
+
+  // Discount % = how much lower the discount price is than MRP
+  const mrp = Number(form.mrp);
+  const discountPrice = Number(form.discount_price);
+  const discountPercent =
+    mrp > 0 && discountPrice > 0 && discountPrice < mrp
+      ? Math.round(((mrp - discountPrice) / mrp) * 100)
+      : 0;
 
   const [cover, setCover] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -78,6 +87,12 @@ function AddBook() {
       return;
     }
 
+    // Discount price can't be more than MRP
+    if (Number(form.discount_price) > Number(form.mrp)) {
+      setError("Discount price cannot be more than MRP.");
+      return;
+    }
+
     setLoading(true);
     setMessage("");
     setError("");
@@ -88,6 +103,9 @@ function AddBook() {
       Object.entries(form).forEach(([key, value]) => {
         bookData.append(key, value);
       });
+
+      // The backend still requires "price", so send the selling price as price
+      bookData.append("price", form.discount_price);
 
       bookData.append("cover", cover);
 
@@ -297,22 +315,47 @@ function AddBook() {
                 </div>
 
                 <div>
-                  <label htmlFor="price" className={labelStyle}>Price (₹) *</label>
+                  <label htmlFor="mrp" className={labelStyle}>MRP (₹) *</label>
                   <div className="relative">
                     <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">₹</span>
                     <input
-                      id="price"
+                      id="mrp"
                       type="number"
-                      name="price"
+                      name="mrp"
                       min="0.01"
                       step="0.01"
-                      value={form.price}
+                      value={form.mrp}
+                      onChange={handleChange}
+                      placeholder="399"
+                      className={`${inputStyle} pl-8`}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="discount_price" className={labelStyle}>Discount Price (₹) *</label>
+                  <div className="relative">
+                    <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">₹</span>
+                    <input
+                      id="discount_price"
+                      type="number"
+                      name="discount_price"
+                      min="0.01"
+                      step="0.01"
+                      value={form.discount_price}
                       onChange={handleChange}
                       placeholder="299"
                       className={`${inputStyle} pl-8`}
                       required
                     />
                   </div>
+                  {/* Show how much the customer saves */}
+                  {discountPercent > 0 && (
+                    <p className="mt-1 text-xs font-medium text-green-600">
+                      {discountPercent}% off MRP
+                    </p>
+                  )}
                 </div>
 
                 <div>
