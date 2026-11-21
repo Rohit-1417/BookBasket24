@@ -6,11 +6,13 @@ import Navbar from "../../components/Navbar/Navbar";
 const emptyForm = {
   title: "",
   author: "",
+  publisher:"",
   description: "",
   price: "",
   category: "",
   stock: 0,
   language: "",
+
 };
 
 function AddBook() {
@@ -220,7 +222,7 @@ function AddBook() {
                   name="title"
                   value={form.title}
                   onChange={handleChange}
-                  placeholder="বইয়ের নাম লিখুন"
+                  placeholder="book name"
                   className={inputStyle}
                   required
                 />
@@ -233,7 +235,19 @@ function AddBook() {
                   name="author"
                   value={form.author}
                   onChange={handleChange}
-                  placeholder="লেখকের নাম"
+                  placeholder="book author name"
+                  className={inputStyle}
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="publisher" className={labelStyle}>Book Publisher *</label>
+                <input
+                  id="publisher"
+                  name="publisher"
+                  value={form.publisher}
+                  onChange={handleChange}
+                  placeholder="book publisher name"
                   className={inputStyle}
                   required
                 />
@@ -251,13 +265,15 @@ function AddBook() {
                     required
                   >
                     <option value="">Select category</option>
-                    <option value="বাংলা সাহিত্য">বাংলা সাহিত্য</option>
-                    <option value="উপন্যাস">উপন্যাস</option>
-                    <option value="কবিতা">কবিতা</option>
-                    <option value="গল্প">গল্প</option>
+                    <option value="Bengali literature">Bengali literature</option>
+                    <option value="Novel">Novel</option>
+                    <option value="Poem Book">Poem Book</option>
+                    <option value="Story Book">Story Book</option>
+                    <option value="Mythological Book">Mythological Book</option>
+                    <option value="Competitive Exam Book">Competitive Exam Book</option>
+                    <option value="School Book">School Book</option>
+                    <option value="College Book">College Book</option>
                     <option value="Self Help">Self Help</option>
-                    <option value="Programming">Programming</option>
-                    <option value="Biography">Biography</option>
                     <option value="Other">Other</option>
                   </select>
                 </div>
