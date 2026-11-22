@@ -34,3 +34,9 @@ def startup():
 async def root():
     return {"message": "Book shop app backend"}
 
+@app.get("/health")
+async def health_check():
+    return {"status": "ok"}
+
+
+
