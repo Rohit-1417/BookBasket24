@@ -2,6 +2,8 @@ from fastapi import HTTPException, APIRouter,Body
 from models.auth_model import RegistrationModel, LoginModel
 from database.database import user_collection
 
+from utils.security import password_hash, password_verify
+
 router = APIRouter(
     tags=["auth"],
     prefix="/api/v1/auth"
@@ -22,7 +24,7 @@ async def user_login(user:LoginModel = Body(...)):
         )
 
     # check password
-    if user_.get("password") != password:
+    if not password_verify(user.password, user_.get("password")):
         raise HTTPException(
             status_code=401,
             detail="Incorrect Password"
@@ -47,8 +49,12 @@ async def user_register(user: RegistrationModel = Body(...)):
             status_code=404,
             detail="email already register"
         )
+
     
     user_data = user.model_dump()
+    # hashed password
+    user_data["password"] = password_hash(user.password)
+
     try:
         result = await user_collection.insert_one(user_data)
         return {
