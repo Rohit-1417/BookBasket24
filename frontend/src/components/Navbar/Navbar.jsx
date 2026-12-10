@@ -66,7 +66,7 @@ function Navbar() {
   }
 
   const linkStyle = ({ isActive }) =>
-    `rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+    `rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
       isActive
         ? 'bg-[#a0391d]/10 text-[#a0391d]'
         : 'text-slate-600 hover:bg-[#a0391d]/10 hover:text-[#a0391d]'
@@ -85,14 +85,14 @@ function Navbar() {
         onChange={(e) => setSearch(e.target.value)}
         placeholder="Search books, authors..."
         aria-label="Search books"
-        className="w-full bg-transparent px-4 py-2 text-sm outline-none placeholder:text-slate-400"
+        className="w-full bg-transparent px-4 py-1.5 text-sm outline-none placeholder:text-slate-400"
       />
       <button
         type="submit"
         aria-label="Search"
-        className="m-1 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#a0391d] text-white transition-colors hover:bg-[#862f17]"
+        className="m-1 flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#a0391d] text-white transition-colors hover:bg-[#862f17]"
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-4-4" />
         </svg>
@@ -101,11 +101,12 @@ function Navbar() {
   )
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-[#f7f7ff]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
+    // Floating navbar: space from the top and sides, rounded corners
+    <header className="sticky top-4 z-50 mx-[20px] mt-4 rounded-2xl border border-slate-200/70 bg-[#f7f7ff]/90 shadow-md backdrop-blur-md md:rounded-full">
+      <div className="flex w-full items-center justify-between gap-4 px-4 py-1 md:px-6">
         {/* Logo */}
         <Link to={isAdmin ? '/admin/dashboard' : '/'} aria-label="BookBasket home" className="shrink-0">
-          <img src={logo} alt="BookBasket" className="h-16 w-auto object-contain md:h-20" />
+          <img src={logo} alt="BookBasket" className="h-11 w-auto object-contain md:h-14" />
         </Link>
 
         {/* Menu links (desktop) */}
@@ -129,7 +130,7 @@ function Navbar() {
               aria-label="Cart"
               className="rounded-full p-2 text-slate-700 transition-colors hover:bg-[#a0391d]/10 hover:text-[#a0391d]"
             >
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-6 w-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="9" cy="20" r="1" />
                 <circle cx="18" cy="20" r="1" />
                 <path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6" />
@@ -142,12 +143,12 @@ function Navbar() {
               {/* Profile */}
               <Link
                 to={isAdmin ? '/admin/profile' : '/profile'}
-                className="flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-3 transition-colors hover:bg-slate-50"
+                className="flex items-center gap-2 rounded-full border border-slate-200 bg-white py-0.5 pl-0.5 pr-3 transition-colors hover:bg-slate-50"
               >
                 {user.profile_image ? (
-                  <img src={user.profile_image} alt="" className="h-8 w-8 rounded-full object-cover" />
+                  <img src={user.profile_image} alt="" className="h-7 w-7 rounded-full object-cover" />
                 ) : (
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#a0391d] text-sm font-semibold text-white">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#a0391d] text-xs font-semibold text-white">
                     {userName.charAt(0).toUpperCase()}
                   </span>
                 )}
@@ -159,7 +160,7 @@ function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="cursor-pointer rounded-full border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50"
+                className="cursor-pointer rounded-full border border-red-200 px-3 py-1.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50"
               >
                 Logout
               </button>
@@ -167,7 +168,7 @@ function Navbar() {
           ) : (
             <Link
               to="/login"
-              className="hidden rounded-full bg-[#a0391d] px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#862f17] sm:block"
+              className="hidden rounded-full bg-[#a0391d] px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#862f17] sm:block"
             >
               Login
             </Link>
@@ -181,7 +182,7 @@ function Navbar() {
             aria-expanded={menuOpen}
             className="cursor-pointer rounded-full p-2 text-slate-700 hover:bg-[#a0391d]/10 md:hidden"
           >
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-6 w-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               {menuOpen ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
           </button>
