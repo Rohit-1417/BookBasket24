@@ -9,6 +9,7 @@ db = client["bookshop_database"]
 
 user_collection = db["users"]
 book_collection = db["books"]
+session_collection = db["user_sessions"]
 
 
 # check database connection

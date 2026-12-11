@@ -1,5 +1,6 @@
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError, VerificationError
+import hashlib
 
 # create argona2 password hasher 
 ph = PasswordHasher()
@@ -21,4 +22,11 @@ def  password_verify(
     except(VerificationError, VerifyMismatchError):
         return False
 
-    
+ # refresh token hashing function   
+def hash_refresh_token(token: str) -> str:
+
+    hashed_token = hashlib.sha256(
+        token.encode()
+    ).hexdigest()
+
+    return hashed_token
